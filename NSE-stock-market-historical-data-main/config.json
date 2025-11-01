@@ -1,0 +1,17 @@
+{
+  "data_path": "v1",
+  "output_path": "results",
+  "initial_capital": 100000,
+  "risk_pct": 0.01,
+  "rr_ratio": 2.0,
+  "slippage_pct": 0.0005,
+  "max_workers": 4,
+  "min_trades_for_analysis": 5,
+  "candlestick_pattern_penetration": 0.5,
+  "candlestick_max_hold_bars": 5,
+  "atr_multiplier_for_sl": 2.0,
+  "trailing_stop": false,
+  "timeframe": "1D",
+  "min_data_rows": 100,
+  "max_nan_percentage": 10
+}

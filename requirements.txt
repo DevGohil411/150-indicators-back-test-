@@ -1,0 +1,27 @@
+# Production Backtesting System Requirements
+# Install with: pip install -r requirements.txt
+
+# Core Data Processing
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Technical Analysis
+TA-Lib>=0.4.24
+# Alternative for Windows if TA-Lib fails: talib-binary
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Excel Output
+openpyxl>=3.0.10
+xlsxwriter>=3.0.3
+
+# Progress Bars
+tqdm>=4.64.0
+
+# Optional: Performance Optimization
+numba>=0.56.0
+
+# Optional: Additional Analysis
+scipy>=1.9.0

@@ -1,0 +1,148 @@
+{
+  "data": {
+    "data_path": "d:/indicators/NSE-stock-market-historical-data-main/v1",
+    "output_path": "d:/indicators/results",
+    "timeframe": "1D",
+    "required_columns": ["Date", "Datetime", "Open", "High", "Low", "Close", "Volume"],
+    "min_rows": 100
+  },
+  "risk_management": {
+    "initial_capital": 100000,
+    "risk_per_trade_pct": 1.0,
+    "risk_reward_ratio": 2.0,
+    "slippage_pct": 0.05,
+    "commission_pct": 0.1,
+    "max_holding_period_bars": 50,
+    "sl_calculation_method": "atr",
+    "atr_multiplier": 2.0,
+    "trailing_sl_enabled": false
+  },
+  "execution": {
+    "multiprocessing_enabled": true,
+    "max_workers": 4,
+    "checkpoint_interval": 100,
+    "progress_bar": true
+  },
+  "indicators": {
+    "volume": [
+      {"name": "MFI", "params": {"period": 14}, "category": "volume", "rule_type": "oscillator"},
+      {"name": "ADI", "params": {}, "category": "volume", "rule_type": "trend"},
+      {"name": "OBV", "params": {}, "category": "volume", "rule_type": "trend"},
+      {"name": "CMF", "params": {"period": 20}, "category": "volume", "rule_type": "oscillator"},
+      {"name": "FI", "params": {"period": 13}, "category": "volume", "rule_type": "momentum"},
+      {"name": "EMV", "params": {"period": 14}, "category": "volume", "rule_type": "momentum"},
+      {"name": "VPT", "params": {}, "category": "volume", "rule_type": "trend"},
+      {"name": "NVI", "params": {}, "category": "volume", "rule_type": "trend"},
+      {"name": "VWAP", "params": {}, "category": "volume", "rule_type": "trend"},
+      {"name": "AD", "params": {}, "category": "volume", "rule_type": "trend"},
+      {"name": "ADOSC", "params": {"fast": 3, "slow": 10}, "category": "volume", "rule_type": "momentum"}
+    ],
+    "volatility": [
+      {"name": "ATR", "params": {"period": 14}, "category": "volatility", "rule_type": "expansion"},
+      {"name": "BB", "params": {"period": 20, "std": 2.0}, "category": "volatility", "rule_type": "band"},
+      {"name": "KC", "params": {"period": 20, "mult": 2.0}, "category": "volatility", "rule_type": "band"},
+      {"name": "DC", "params": {"period": 20}, "category": "volatility", "rule_type": "band"},
+      {"name": "UI", "params": {"period": 14}, "category": "volatility", "rule_type": "risk"},
+      {"name": "NATR", "params": {"period": 14}, "category": "volatility", "rule_type": "expansion"},
+      {"name": "TRANGE", "params": {}, "category": "volatility", "rule_type": "expansion"}
+    ],
+    "trend": [
+      {"name": "SMA", "params": {"period": 50}, "category": "trend", "rule_type": "ma_crossover"},
+      {"name": "EMA", "params": {"period": 50}, "category": "trend", "rule_type": "ma_crossover"},
+      {"name": "WMA", "params": {"period": 20}, "category": "trend", "rule_type": "ma_crossover"},
+      {"name": "MACD", "params": {"fast": 12, "slow": 26, "signal": 9}, "category": "trend", "rule_type": "signal_crossover"},
+      {"name": "ADX", "params": {"period": 14}, "category": "trend", "rule_type": "strength"},
+      {"name": "VI", "params": {"period": 14}, "category": "trend", "rule_type": "directional"},
+      {"name": "TRIX", "params": {"period": 15}, "category": "trend", "rule_type": "momentum"},
+      {"name": "MI", "params": {"period": 25}, "category": "trend", "rule_type": "reversal"},
+      {"name": "CCI", "params": {"period": 20}, "category": "trend", "rule_type": "oscillator"},
+      {"name": "DPO", "params": {"period": 20}, "category": "trend", "rule_type": "cycle"},
+      {"name": "KST", "params": {}, "category": "trend", "rule_type": "signal_crossover"},
+      {"name": "ICHIMOKU", "params": {"tenkan": 9, "kijun": 26, "senkou": 52}, "category": "trend", "rule_type": "cloud"},
+      {"name": "PSAR", "params": {"step": 0.02, "max_step": 0.2}, "category": "trend", "rule_type": "sar"},
+      {"name": "AROON", "params": {"period": 25}, "category": "trend", "rule_type": "directional"},
+      {"name": "HT_TRENDLINE", "params": {}, "category": "trend", "rule_type": "hilbert"},
+      {"name": "KAMA", "params": {"period": 20}, "category": "trend", "rule_type": "ma_crossover"},
+      {"name": "MAMA", "params": {"fastlimit": 0.5, "slowlimit": 0.05}, "category": "trend", "rule_type": "adaptive"},
+      {"name": "MAVP", "params": {}, "category": "trend", "rule_type": "adaptive"},
+      {"name": "SAREXT", "params": {}, "category": "trend", "rule_type": "sar"},
+      {"name": "T3", "params": {"period": 5}, "category": "trend", "rule_type": "ma_crossover"},
+      {"name": "TRIMA", "params": {"period": 50}, "category": "trend", "rule_type": "ma_crossover"},
+      {"name": "ADXR", "params": {"period": 14}, "category": "trend", "rule_type": "strength"},
+      {"name": "PLUS_DI", "params": {"period": 14}, "category": "trend", "rule_type": "directional"},
+      {"name": "MINUS_DI", "params": {"period": 14}, "category": "trend", "rule_type": "directional"},
+      {"name": "PLUS_DM", "params": {"period": 14}, "category": "trend", "rule_type": "directional"},
+      {"name": "MINUS_DM", "params": {"period": 14}, "category": "trend", "rule_type": "directional"},
+      {"name": "DX", "params": {"period": 14}, "category": "trend", "rule_type": "strength"}
+    ],
+    "momentum": [
+      {"name": "RSI", "params": {"period": 14}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "SRSI", "params": {"period": 14, "smooth": 3}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "TSI", "params": {"long": 25, "short": 13}, "category": "momentum", "rule_type": "signal_crossover"},
+      {"name": "UO", "params": {"p1": 7, "p2": 14, "p3": 28}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "STOCH", "params": {"k": 14, "d": 3}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "WR", "params": {"period": 14}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "AO", "params": {"fast": 5, "slow": 34}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "ROC", "params": {"period": 12}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "PPO", "params": {"fast": 12, "slow": 26, "signal": 9}, "category": "momentum", "rule_type": "signal_crossover"},
+      {"name": "PVO", "params": {"fast": 12, "slow": 26, "signal": 9}, "category": "momentum", "rule_type": "signal_crossover"},
+      {"name": "APO", "params": {"fast": 12, "slow": 26}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "AROONOSC", "params": {"period": 25}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "BOP", "params": {}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "CMO", "params": {"period": 14}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "MOM", "params": {"period": 10}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "ROCP", "params": {"period": 10}, "category": "momentum", "rule_type": "zero_cross"},
+      {"name": "ROCR", "params": {"period": 10}, "category": "momentum", "rule_type": "threshold"},
+      {"name": "ROCR100", "params": {"period": 10}, "category": "momentum", "rule_type": "threshold"},
+      {"name": "STOCHF", "params": {"k": 14, "d": 3}, "category": "momentum", "rule_type": "oscillator"},
+      {"name": "MACDEXT", "params": {}, "category": "momentum", "rule_type": "signal_crossover"},
+      {"name": "MACDFIX", "params": {}, "category": "momentum", "rule_type": "signal_crossover"}
+    ],
+    "overlap": [
+      {"name": "DEMA", "params": {"period": 14}, "category": "overlap", "rule_type": "ma_crossover"},
+      {"name": "MIDPOINT", "params": {"period": 14}, "category": "overlap", "rule_type": "ma_crossover"},
+      {"name": "MIDPRICE", "params": {"period": 14}, "category": "overlap", "rule_type": "ma_crossover"},
+      {"name": "TEMA", "params": {"period": 14}, "category": "overlap", "rule_type": "ma_crossover"}
+    ],
+    "cycle": [
+      {"name": "HT_DCPERIOD", "params": {}, "category": "cycle", "rule_type": "hilbert"},
+      {"name": "HT_DCPHASE", "params": {}, "category": "cycle", "rule_type": "hilbert"},
+      {"name": "HT_PHASOR", "params": {}, "category": "cycle", "rule_type": "hilbert"},
+      {"name": "HT_SINE", "params": {}, "category": "cycle", "rule_type": "sine_crossover"},
+      {"name": "HT_TRENDMODE", "params": {}, "category": "cycle", "rule_type": "mode_change"}
+    ],
+    "price_transform": [
+      {"name": "AVGPRICE", "params": {}, "category": "price_transform", "rule_type": "ma_crossover"},
+      {"name": "MEDPRICE", "params": {}, "category": "price_transform", "rule_type": "ma_crossover"},
+      {"name": "TYPPRICE", "params": {}, "category": "price_transform", "rule_type": "ma_crossover"},
+      {"name": "WCLPRICE", "params": {}, "category": "price_transform", "rule_type": "ma_crossover"}
+    ],
+    "statistics": [
+      {"name": "BETA", "params": {"period": 5}, "category": "statistics", "rule_type": "threshold"},
+      {"name": "CORREL", "params": {"period": 30}, "category": "statistics", "rule_type": "threshold"},
+      {"name": "LINEARREG", "params": {"period": 14}, "category": "statistics", "rule_type": "trend"},
+      {"name": "LINEARREG_ANGLE", "params": {"period": 14}, "category": "statistics", "rule_type": "threshold"},
+      {"name": "LINEARREG_INTERCEPT", "params": {"period": 14}, "category": "statistics", "rule_type": "trend"},
+      {"name": "LINEARREG_SLOPE", "params": {"period": 14}, "category": "statistics", "rule_type": "threshold"},
+      {"name": "STDDEV", "params": {"period": 5}, "category": "statistics", "rule_type": "expansion"},
+      {"name": "TSF", "params": {"period": 14}, "category": "statistics", "rule_type": "trend"},
+      {"name": "VAR", "params": {"period": 5}, "category": "statistics", "rule_type": "expansion"}
+    ],
+    "patterns": [
+      {"name": "CDLDOJI", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLHAMMER", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLSHOOTINGSTAR", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLENGULFING", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLHARAMI", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLMORNINGSTAR", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLEVENINGSTAR", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLPIERCING", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLDARKCLOUDCOVER", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLINVERTEDHAMMER", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDLHANGINGMAN", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDL2CROWS", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDL3BLACKCROWS", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3},
+      {"name": "CDL3WHITESOLDIERS", "params": {}, "category": "pattern", "rule_type": "pattern", "penetration": 0.3}
+    ]
+  }
+}
